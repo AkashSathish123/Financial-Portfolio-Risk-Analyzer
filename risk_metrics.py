@@ -1,0 +1,12 @@
+import numpy as np
+
+def annualized_volatility(returns):
+    return np.std(returns, ddof=1) * np.sqrt(252)
+
+def sharpe_ratio(returns, risk_free_rate=0.02):
+    annual_return = np.mean(returns) * 252
+    volatility = annualized_volatility(returns)
+    return (annual_return - risk_free_rate) / volatility if volatility > 0 else 0
+
+def value_at_risk(returns, confidence=0.95):
+    return -np.percentile(returns, (1 - confidence) * 100)
