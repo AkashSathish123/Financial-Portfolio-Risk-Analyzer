@@ -7,3 +7,11 @@ def plot_returns(returns):
     plt.ylabel("Return")
     plt.grid(True)
     plt.show()
+
+def plot_cumulative_returns(returns):
+    cumulative = (1 + returns).cumprod() - 1
+    plt.plot(cumulative)
+    plt.title("Cumulative Portfolio Returns")
+    plt.xlabel("Trading Days")
+    plt.ylabel("Cumulative Return")
+    plt.show()
