@@ -14,3 +14,8 @@ investment = st.sidebar.number_input(
 
 st.write("Selected Stock:", ticker)
 st.write("Investment Amount:", investment)
+
+st.sidebar.subheader("Analysis Settings")
+period = st.sidebar.selectbox(
+    "Time Period", ["1mo", "3mo", "6mo", "1y", "5y"], index=3
+)
