@@ -26,3 +26,9 @@ from market_data import fetch_stock_data
 data = fetch_stock_data(ticker, period)
 st.subheader("Historical Stock Prices")
 st.dataframe(data.tail())
+
+if not data.empty:
+    st.subheader("Stock Price Performance")
+    st.line_chart(data["Close"])
+else:
+    st.warning("No market data available.")
