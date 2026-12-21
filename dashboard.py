@@ -19,3 +19,10 @@ st.sidebar.subheader("Analysis Settings")
 period = st.sidebar.selectbox(
     "Time Period", ["1mo", "3mo", "6mo", "1y", "5y"], index=3
 )
+
+
+from market_data import fetch_stock_data
+
+data = fetch_stock_data(ticker, period)
+st.subheader("Historical Stock Prices")
+st.dataframe(data.tail())
