@@ -32,3 +32,14 @@ if not data.empty:
     st.line_chart(data["Close"])
 else:
     st.warning("No market data available.")
+
+
+
+from market_data import calculate_returns
+from risk_metrics import annualized_volatility
+
+if not data.empty:
+    returns = calculate_returns(data)
+    if len(returns) >= 2:
+        st.metric("Annualized Volatility",
+                  f"{annualized_volatility(returns):.2%}")
