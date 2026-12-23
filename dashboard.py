@@ -54,3 +54,12 @@ if not data.empty and len(returns) >= 2:
 
 if not data.empty:
     st.metric("Latest Stock Price", f"${data['Close'].iloc[-1]:.2f}")
+
+from performance import total_return, calculate_profit_loss
+
+if not data.empty:
+    growth = total_return(data["Close"])
+    profit = calculate_profit_loss(investment, growth)
+
+    st.metric("Total Return", f"{growth:.2%}")
+    st.metric("Estimated Profit/Loss", f"${profit:,.2f}")
