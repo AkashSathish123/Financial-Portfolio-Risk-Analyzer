@@ -48,3 +48,4 @@ from risk_metrics import sharpe_ratio, value_at_risk
 
 if not data.empty and len(returns) >= 2:
     st.metric("Sharpe Ratio", f"{sharpe_ratio(returns):.2f}")
+    st.metric("Value at Risk", f"{value_at_risk(returns):.2%}")
