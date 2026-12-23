@@ -43,3 +43,8 @@ if not data.empty:
     if len(returns) >= 2:
         st.metric("Annualized Volatility",
                   f"{annualized_volatility(returns):.2%}")
+
+from risk_metrics import sharpe_ratio, value_at_risk
+
+if not data.empty and len(returns) >= 2:
+    st.metric("Sharpe Ratio", f"{sharpe_ratio(returns):.2f}")
