@@ -63,3 +63,10 @@ if not data.empty:
 
     st.metric("Total Return", f"{growth:.2%}")
     st.metric("Estimated Profit/Loss", f"${profit:,.2f}")
+
+
+from performance import final_investment_value
+
+if not data.empty:
+    st.metric("Final Investment Value",
+              f"${final_investment_value(investment, growth):,.2f}")
