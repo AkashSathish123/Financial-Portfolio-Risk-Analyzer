@@ -10,3 +10,9 @@ def sharpe_ratio(returns, risk_free_rate=0.02):
 
 def value_at_risk(returns, confidence=0.95):
     return -np.percentile(returns, (1 - confidence) * 100)
+
+
+def maximum_drawdown(prices):
+    peaks = prices.cummax()
+    drawdowns = prices / peaks - 1
+    return abs(drawdowns.min())
