@@ -70,3 +70,10 @@ from performance import final_investment_value
 if not data.empty:
     st.metric("Final Investment Value",
               f"${final_investment_value(investment, growth):,.2f}")
+
+
+from risk_metrics import maximum_drawdown
+
+if not data.empty:
+    st.metric("Maximum Drawdown",
+              f"{maximum_drawdown(data['Close']):.2%}")
