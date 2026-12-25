@@ -8,3 +8,5 @@ def win_rate(returns):
     return (returns > 0).mean()
 def best_worst_day(returns):
     return returns.max(), returns.min()
+def average_daily_return(returns):
+    return returns.mean()
