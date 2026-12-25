@@ -4,3 +4,5 @@ def calculate_profit_loss(investment, return_rate):
     return investment * return_rate
 def final_investment_value(investment, return_rate):
     return investment * (1 + return_rate)
+def win_rate(returns):
+    return (returns > 0).mean()
