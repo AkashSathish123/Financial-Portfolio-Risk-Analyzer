@@ -77,3 +77,12 @@ from risk_metrics import maximum_drawdown
 if not data.empty:
     st.metric("Maximum Drawdown",
               f"{maximum_drawdown(data['Close']):.2%}")
+
+
+from performance import win_rate, best_worst_day
+
+if not data.empty and not returns.empty:
+    best, worst = best_worst_day(returns)
+    st.metric("Positive Trading Days", f"{win_rate(returns):.2%}")
+    st.metric("Best Day", f"{best:.2%}")
+    st.metric("Worst Day", f"{worst:.2%}")
