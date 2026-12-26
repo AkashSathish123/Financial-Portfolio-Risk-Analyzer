@@ -97,3 +97,9 @@ if not data.empty and not benchmark.empty:
     st.metric("S&P 500 Return", f"{benchmark_return:.2%}")
     st.metric("Excess Return",
               f"{excess_return(growth, benchmark_return):.2%}")
+
+from performance import average_daily_return
+
+if not data.empty and not returns.empty:
+    st.metric("Average Daily Return",
+              f"{average_daily_return(returns):.2%}")
