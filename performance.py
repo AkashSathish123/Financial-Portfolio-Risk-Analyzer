@@ -10,3 +10,5 @@ def best_worst_day(returns):
     return returns.max(), returns.min()
 def average_daily_return(returns):
     return returns.mean()
+def excess_return(stock_return, benchmark_return):
+    return stock_return - benchmark_return
