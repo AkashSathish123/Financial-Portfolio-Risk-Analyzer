@@ -86,3 +86,14 @@ if not data.empty and not returns.empty:
     st.metric("Positive Trading Days", f"{win_rate(returns):.2%}")
     st.metric("Best Day", f"{best:.2%}")
     st.metric("Worst Day", f"{worst:.2%}")
+
+from market_data import fetch_benchmark
+from performance import excess_return
+
+benchmark = fetch_benchmark(period)
+
+if not data.empty and not benchmark.empty:
+    benchmark_return = total_return(benchmark["Close"])
+    st.metric("S&P 500 Return", f"{benchmark_return:.2%}")
+    st.metric("Excess Return",
+              f"{excess_return(growth, benchmark_return):.2%}")
