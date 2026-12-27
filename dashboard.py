@@ -103,3 +103,14 @@ from performance import average_daily_return
 if not data.empty and not returns.empty:
     st.metric("Average Daily Return",
               f"{average_daily_return(returns):.2%}")
+
+from performance import normalized_prices
+import pandas as pd
+
+if not data.empty and not benchmark.empty:
+    comparison = pd.DataFrame({
+        ticker: normalized_prices(data["Close"]),
+        "S&P 500": normalized_prices(benchmark["Close"])
+    })
+    st.subheader("Benchmark Performance Comparison")
+    st.line_chart(comparison)
