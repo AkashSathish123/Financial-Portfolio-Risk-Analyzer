@@ -114,3 +114,10 @@ if not data.empty and not benchmark.empty:
     })
     st.subheader("Benchmark Performance Comparison")
     st.line_chart(comparison)
+
+from risk_metrics import benchmark_correlation
+
+if not data.empty and not benchmark.empty:
+    benchmark_returns = calculate_returns(benchmark)
+    correlation = benchmark_correlation(returns, benchmark_returns)
+    st.metric("Benchmark Correlation", f"{correlation:.2f}")
