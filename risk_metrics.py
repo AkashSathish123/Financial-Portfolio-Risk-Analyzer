@@ -16,3 +16,5 @@ def maximum_drawdown(prices):
     peaks = prices.cummax()
     drawdowns = prices / peaks - 1
     return abs(drawdowns.min())
+def benchmark_correlation(returns, benchmark_returns):
+    return returns.corr(benchmark_returns)
