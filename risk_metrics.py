@@ -18,3 +18,6 @@ def maximum_drawdown(prices):
     return abs(drawdowns.min())
 def benchmark_correlation(returns, benchmark_returns):
     return returns.corr(benchmark_returns)
+
+def downside_deviation(returns):
+    return np.sqrt(np.mean(np.minimum(returns, 0)**2) * 252)
