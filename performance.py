@@ -12,3 +12,5 @@ def average_daily_return(returns):
     return returns.mean()
 def excess_return(stock_return, benchmark_return):
     return stock_return - benchmark_return
+def normalized_prices(prices):
+    return prices / prices.iloc[0] * 100
