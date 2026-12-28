@@ -121,3 +121,10 @@ if not data.empty and not benchmark.empty:
     benchmark_returns = calculate_returns(benchmark)
     correlation = benchmark_correlation(returns, benchmark_returns)
     st.metric("Benchmark Correlation", f"{correlation:.2f}")
+from risk_metrics import portfolio_beta
+
+if not data.empty and not benchmark.empty:
+    aligned = pd.concat([returns, benchmark_returns], axis=1).dropna()
+    if len(aligned) >= 2 and aligned.iloc[:, 1].var() > 0:
+        beta = portfolio_beta(aligned.iloc[:, 0], aligned.iloc[:, 1])
+        st.metric("Portfolio Beta", f"{beta:.2f}")
