@@ -23,3 +23,8 @@ def downside_deviation(returns):
     return np.sqrt(np.mean(np.minimum(returns, 0)**2) * 252)
 def portfolio_beta(returns, benchmark_returns):
     return returns.cov(benchmark_returns) / benchmark_returns.var()
+def sortino_ratio(returns, risk_free_rate=0.02):
+    downside = downside_deviation(returns)
+    if downside == 0:
+        return np.nan
+    return (returns.mean() * 252 - risk_free_rate) / downside
