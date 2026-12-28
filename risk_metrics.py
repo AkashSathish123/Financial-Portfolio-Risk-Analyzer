@@ -21,3 +21,5 @@ def benchmark_correlation(returns, benchmark_returns):
 
 def downside_deviation(returns):
     return np.sqrt(np.mean(np.minimum(returns, 0)**2) * 252)
+def portfolio_beta(returns, benchmark_returns):
+    return returns.cov(benchmark_returns) / benchmark_returns.var()
