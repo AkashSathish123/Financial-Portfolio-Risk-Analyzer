@@ -128,3 +128,10 @@ if not data.empty and not benchmark.empty:
     if len(aligned) >= 2 and aligned.iloc[:, 1].var() > 0:
         beta = portfolio_beta(aligned.iloc[:, 0], aligned.iloc[:, 1])
         st.metric("Portfolio Beta", f"{beta:.2f}")
+
+
+from risk_metrics import downside_deviation
+
+if not data.empty and not returns.empty:
+    st.metric("Downside Deviation",
+              f"{downside_deviation(returns):.2%}")
