@@ -28,3 +28,6 @@ def sortino_ratio(returns, risk_free_rate=0.02):
     if downside == 0:
         return np.nan
     return (returns.mean() * 252 - risk_free_rate) / downside
+
+def annualized_return(returns):
+    return returns.mean() * 252
