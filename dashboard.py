@@ -135,3 +135,8 @@ from risk_metrics import downside_deviation
 if not data.empty and not returns.empty:
     st.metric("Downside Deviation",
               f"{downside_deviation(returns):.2%}")
+
+from risk_metrics import sortino_ratio
+
+if not data.empty and not returns.empty:
+    st.metric("Sortino Ratio", f"{sortino_ratio(returns):.2f}")
