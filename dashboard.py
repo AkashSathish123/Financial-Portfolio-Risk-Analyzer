@@ -146,3 +146,11 @@ from risk_metrics import annualized_return
 if not data.empty and not returns.empty:
     st.metric("Annualized Return",
               f"{annualized_return(returns):.2%}")
+
+if not data.empty:
+    st.download_button(
+        "Download Historical Data",
+        data.to_csv(),
+        file_name="market_data.csv",
+        mime="text/csv"
+    )
