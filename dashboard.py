@@ -140,3 +140,9 @@ from risk_metrics import sortino_ratio
 
 if not data.empty and not returns.empty:
     st.metric("Sortino Ratio", f"{sortino_ratio(returns):.2f}")
+
+from risk_metrics import annualized_return
+
+if not data.empty and not returns.empty:
+    st.metric("Annualized Return",
+              f"{annualized_return(returns):.2%}")
