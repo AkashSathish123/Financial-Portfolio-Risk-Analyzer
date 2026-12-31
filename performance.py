@@ -14,3 +14,8 @@ def excess_return(stock_return, benchmark_return):
     return stock_return - benchmark_return
 def normalized_prices(prices):
     return prices / prices.iloc[0] * 100
+
+
+
+def moving_average(prices, window=20):
+    return prices.rolling(window).mean()
