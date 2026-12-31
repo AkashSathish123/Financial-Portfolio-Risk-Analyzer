@@ -160,3 +160,8 @@ from risk_metrics import classify_risk
 if not data.empty and len(returns) >= 2:
     risk = classify_risk(annualized_volatility(returns))
     st.metric("Risk Classification", risk)
+
+
+if not data.empty and not returns.empty:
+    st.subheader("Daily Return Distribution")
+    st.bar_chart(returns.value_counts(bins=20, sort=False).rename_axis("Return range").rename("Frequency").reset_index().assign(**{"Return range": lambda df: df["Return range"].astype(str)}), x="Return range", y="Frequency")
