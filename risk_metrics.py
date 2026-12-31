@@ -38,3 +38,6 @@ def classify_risk(volatility):
     elif volatility < 0.30:
         return "Moderate"
     return "High"
+
+def rolling_volatility(returns, window=30):
+    return returns.rolling(window).std() * np.sqrt(252)
