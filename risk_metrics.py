@@ -31,3 +31,10 @@ def sortino_ratio(returns, risk_free_rate=0.02):
 
 def annualized_return(returns):
     return returns.mean() * 252
+
+def classify_risk(volatility):
+    if volatility < 0.15:
+        return "Low"
+    elif volatility < 0.30:
+        return "Moderate"
+    return "High"
