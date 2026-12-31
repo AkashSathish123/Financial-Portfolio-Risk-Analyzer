@@ -154,3 +154,9 @@ if not data.empty:
         file_name="market_data.csv",
         mime="text/csv"
     )
+
+from risk_metrics import classify_risk
+
+if not data.empty and len(returns) >= 2:
+    risk = classify_risk(annualized_volatility(returns))
+    st.metric("Risk Classification", risk)
