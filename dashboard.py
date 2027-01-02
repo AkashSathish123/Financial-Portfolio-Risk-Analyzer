@@ -171,3 +171,9 @@ from risk_metrics import rolling_volatility
 if not data.empty and len(returns) >= 30:
     st.subheader("Historical Volatility Trends")
     st.line_chart(rolling_volatility(returns).dropna())
+
+from performance import moving_average
+
+if not data.empty:
+    st.subheader("20-Day Moving Average")
+    st.line_chart(moving_average(data["Close"]))
