@@ -177,3 +177,11 @@ from performance import moving_average
 if not data.empty:
     st.subheader("20-Day Moving Average")
     st.line_chart(moving_average(data["Close"]))
+from performance import exponential_moving_average
+
+if not data.empty:
+    st.subheader("Price Trend Comparison")
+    st.line_chart(pd.DataFrame({
+        "Stock Price": data["Close"],
+        "20-Day EMA": exponential_moving_average(data["Close"])
+    }))
