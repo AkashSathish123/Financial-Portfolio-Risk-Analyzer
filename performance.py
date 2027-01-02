@@ -19,3 +19,5 @@ def normalized_prices(prices):
 
 def moving_average(prices, window=20):
     return prices.rolling(window).mean()
+def exponential_moving_average(prices, window=20):
+    return prices.ewm(span=window, adjust=False).mean()
